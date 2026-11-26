@@ -24,8 +24,8 @@ jobs:
     - name: Update apt
       run: sudo apt-get update --fix-missing
     
-    - name: Install tree, valgrind, lolcat, libbsd & neofetch
-      run: sudo apt-get install tree valgrind lolcat libbsd-dev neofetch libreadline-dev -y
+    - name: Install tree, valgrind, lolcat, libbsd & screenfetch
+      run: sudo apt-get install tree valgrind lolcat libbsd-dev screenfetch libreadline-dev -y
 
     - name: Run tree
       run: tree
@@ -49,10 +49,10 @@ jobs:
       run: $VALGRIND_CMD ./minishell -c 'ifconfig > file.txt' && $VALGRIND_CMD ./minishell -c 'ifconfig | hexdump >> file.txt' && $VALGRIND_CMD ./minishell -c 'echo $PATH >> file.txt' && $VALGRIND_CMD ./minishell -c 'lolcat < file.txt' && $VALGRIND_CMD ./minishell -c 'rm file.txt'
   
     - name: Run non-interactive mode | test 2
-      run: ./minishell -c '> file.txt ifconfig' && ./minishell -c '>> file.txt neofetch' && ./minishell -c 'cat < file.txt | hexdump' && ./minishell -c '< file.txt cat'
+      run: ./minishell -c '> file.txt ifconfig' && ./minishell -c '>> file.txt screenfetch' && ./minishell -c 'cat < file.txt | hexdump' && ./minishell -c '< file.txt cat'
     
     - name: Run non-interactive mode with valgrind | test 2
-      run: $VALGRIND_CMD ./minishell -c '> file.txt ifconfig' && $VALGRIND_CMD ./minishell -c '>> file.txt neofetch' && $VALGRIND_CMD ./minishell -c 'cat < file.txt | hexdump' && $VALGRIND_CMD ./minishell -c '< file.txt cat'
+      run: $VALGRIND_CMD ./minishell -c '> file.txt ifconfig' && $VALGRIND_CMD ./minishell -c '>> file.txt screenfetch' && $VALGRIND_CMD ./minishell -c 'cat < file.txt | hexdump' && $VALGRIND_CMD ./minishell -c '< file.txt cat'
     
     - name: Run non-interactive mode | test 3 diff | minishell
       run: ./minishell -c 'cat /etc/os-release > minishell.txt' && ./minishell -c 'uname | hexdump >> minishell.txt' && ./minishell -c 'echo $PATH >> minishell.txt'
